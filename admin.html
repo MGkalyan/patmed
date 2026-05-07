@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Matrimony Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7ff;
+    min-height:100vh;
+}
+
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+    padding:40px 0;
+}
+
+.login-box,
+.dashboard{
+    background:white;
+    padding:35px;
+    border-radius:24px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+.login-box{
+    max-width:450px;
+    margin:80px auto;
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1f3c88;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    margin-top:15px;
+    outline:none;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.login-btn,
+.upload-btn{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#1f3c88,#4a69bd);
+    color:white;
+}
+
+.logout-btn{
+    padding:12px 20px;
+    border-radius:12px;
+    background:#ff4b2b;
+    color:white;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.topbar h1{
+    color:#1f3c88;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.profile-list{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.profile-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.profile-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.profile-content{
+    padding:22px;
+}
+
+.profile-content h3{
+    color:#1f3c88;
+    margin-bottom:10px;
+}
+
+.profile-content p{
+    margin:6px 0;
+    color:#444;
+    font-size:14px;
+}
+
+.action-buttons{
+    margin-top:18px;
+    display:flex;
+    gap:12px;
+}
+
+.delete-btn{
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    color:white;
+}
+
+.update-btn{
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#00b894,#00cec9);
+    color:white;
+}
+
+.hidden{
+    display:none;
+}
+
+@media(max-width:768px){
+
+.topbar{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+
+    <div class="login-box" id="loginBox">
+
+        <h2>Admin Login</h2>
+
+        <input type="email" id="email" placeholder="Admin Email">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button class="login-btn" onclick="loginAdmin()">
+            Login
+        </button>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard hidden" id="dashboard">
+
+        <div class="topbar">
+
+            <h1>Christian Matrimony Admin</h1>
+
+            <button class="logout-btn" onclick="logoutAdmin()">
+                Logout
+            </button>
+
+        </div>
+
+        <!-- UPLOAD FORM -->
+
+        <div class="form-grid">
+
+            <input type="text" id="name" placeholder="Full Name">
+
+            <input type="number" id="age" placeholder="Age">
+
+            <select id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <input type="text" id="location" placeholder="Location">
+
+            <input type="text" id="profession" placeholder="Profession">
+
+            <input type="text" id="church" placeholder="Church">
+
+            <input type="text" id="whatsapp" placeholder="WhatsApp Number">
+
+            <input type="text" id="image" placeholder="Image URL">
+
+        </div>
+
+        <textarea id="about" rows="5" placeholder="About Profile"></textarea>
+
+        <button class="upload-btn" onclick="saveProfile()">
+            Upload Profile
+        </button>
+
+        <!-- PROFILES -->
+
+        <div class="profile-list" id="profileList"></div>
+
+    </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs,
+deleteDoc,
+doc,
+updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyDidX4NrVemLBNSsMS27g1ymqdwv-EPgjI",
+
+  authDomain: "chrisma-fef4c.firebaseapp.com",
+
+  projectId: "chrisma-fef4c",
+
+  storageBucket: "chrisma-fef4c.firebasestorage.app",
+
+  messagingSenderId: "292010931364",
+
+  appId: "1:292010931364:web:f13801b5cf7c2b8086e231",
+
+  measurementId: "G-229L8G87T3"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const auth = getAuth(app);
+
+let editId = null;
+
+window.loginAdmin = async function(){
+
+    const email = document.getElementById('email').value;
+
+    const password = document.getElementById('password').value;
+
+    try{
+
+        await signInWithEmailAndPassword(auth,email,password);
+
+        document.getElementById('loginBox').classList.add('hidden');
+
+        document.getElementById('dashboard').classList.remove('hidden');
+
+        loadProfiles();
+
+    }catch(error){
+
+        alert(error.message);
+    }
+}
+
+window.logoutAdmin = async function(){
+
+    await signOut(auth);
+
+    location.reload();
+}
+
+window.saveProfile = async function(){
+
+    const data = {
+
+        name: document.getElementById('name').value,
+
+        age: document.getElementById('age').value,
+
+        gender: document.getElementById('gender').value,
+
+        location: document.getElementById('location').value,
+
+        profession: document.getElementById('profession').value,
+
+        church: document.getElementById('church').value,
+
+        whatsapp: document.getElementById('whatsapp').value,
+
+        image: document.getElementById('image').value,
+
+        about: document.getElementById('about').value
+
+    };
+
+    if(editId){
+
+        await updateDoc(doc(db,'profiles',editId),data);
+
+        alert('Profile Updated');
+
+        editId = null;
+
+    }else{
+
+        await addDoc(collection(db,'profiles'),data);
+
+        alert('Profile Uploaded');
+    }
+
+    clearForm();
+
+    loadProfiles();
+}
+
+async function loadProfiles(){
+
+    const profileList = document.getElementById('profileList');
+
+    profileList.innerHTML='';
+
+    const querySnapshot = await getDocs(collection(db,'profiles'));
+
+    querySnapshot.forEach((documentData)=>{
+
+        const profile = documentData.data();
+
+        const id = documentData.id;
+
+        profileList.innerHTML += `
+
+        <div class="profile-card">
+
+            <img src="${profile.image}" alt="">
+
+            <div class="profile-content">
+
+                <h3>${profile.name}</h3>
+
+                <p><b>Age:</b> ${profile.age}</p>
+
+                <p><b>Gender:</b> ${profile.gender}</p>
+
+                <p><b>Location:</b> ${profile.location}</p>
+
+                <p><b>Profession:</b> ${profile.profession}</p>
+
+                <p><b>Church:</b> ${profile.church}</p>
+
+                <p>${profile.about}</p>
+
+                <div class="action-buttons">
+
+                    <button class="update-btn"
+                    onclick='editProfile(
+                        "${id}",
+                        ${JSON.stringify(profile)}
+                    )'>
+                    Update
+                    </button>
+
+                    <button class="delete-btn"
+                    onclick="deleteProfile('${id}')">
+                    Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+window.deleteProfile = async function(id){
+
+    const confirmDelete = confirm('Delete this profile?');
+
+    if(confirmDelete){
+
+        await deleteDoc(doc(db,'profiles',id));
+
+        alert('Profile Deleted');
+
+        loadProfiles();
+    }
+}
+
+window.editProfile = function(id,profile){
+
+    editId = id;
+
+    document.getElementById('name').value = profile.name;
+
+    document.getElementById('age').value = profile.age;
+
+    document.getElementById('gender').value = profile.gender;
+
+    document.getElementById('location').value = profile.location;
+
+    document.getElementById('profession').value = profile.profession;
+
+    document.getElementById('church').value = profile.church;
+
+    document.getElementById('whatsapp').value = profile.whatsapp;
+
+    document.getElementById('image').value = profile.image;
+
+    document.getElementById('about').value = profile.about;
+
+    window.scrollTo({
+        top:0,
+        behavior:'smooth'
+    });
+}
+
+function clearForm(){
+
+    document.getElementById('name').value='';
+
+    document.getElementById('age').value='';
+
+    document.getElementById('gender').value='Male';
+
+    document.getElementById('location').value='';
+
+    document.getElementById('profession').value='';
+
+    document.getElementById('church').value='';
+
+    document.getElementById('whatsapp').value='';
+
+    document.getElementById('image').value='';
+
+    document.getElementById('about').value='';
+}
+
+</script>
+
+</body>
+</html>

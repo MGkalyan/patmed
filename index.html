@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Christian Matrimony</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7ff;
+    color:#222;
+}
+
+/* NAVBAR */
+nav{
+    width:100%;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:0 2px 20px rgba(0,0,0,0.06);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#1f3c88;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#222;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#1f3c88;
+}
+
+.admin-btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#1f3c88,#4a69bd);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* HERO */
+.hero{
+    min-height:92vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:80px 8%;
+    background:
+    linear-gradient(rgba(12,20,52,0.65),rgba(12,20,52,0.65)),
+    url('https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop') center/cover;
+    color:white;
+    text-align:center;
+}
+
+.hero-content h1{
+    font-size:68px;
+    font-weight:800;
+    line-height:1.2;
+}
+
+.hero-content p{
+    margin-top:20px;
+    font-size:18px;
+    max-width:760px;
+}
+
+.hero-btns{
+    margin-top:35px;
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.hero-btn{
+    padding:14px 30px;
+    border-radius:14px;
+    border:none;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.primary-btn{
+    background:white;
+    color:#1f3c88;
+}
+
+.secondary-btn{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+}
+
+/* SECTIONS */
+.section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:42px;
+    color:#1f3c88;
+}
+
+.section-title p{
+    margin-top:12px;
+    color:#666;
+}
+
+/* PROFILES */
+.profile-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:28px;
+}
+
+.profile-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.profile-card:hover{
+    transform:translateY(-8px);
+}
+
+.profile-card img{
+    width:100%;
+    height:360px;
+    object-fit:cover;
+}
+
+.profile-content{
+    padding:24px;
+}
+
+.profile-content h3{
+    color:#1f3c88;
+    margin-bottom:12px;
+}
+
+.profile-content p{
+    margin:7px 0;
+    font-size:14px;
+    color:#444;
+}
+
+.profile-buttons{
+    margin-top:20px;
+    display:flex;
+    gap:12px;
+}
+
+.interest-btn{
+    flex:1;
+    border:none;
+    padding:12px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#00b894,#00cec9);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.delete-btn{
+    flex:1;
+    border:none;
+    padding:12px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#ff4b2b,#ff416c);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ABOUT */
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.about-card{
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+}
+
+.about-card h3{
+    margin-bottom:15px;
+    color:#1f3c88;
+}
+
+/* CONTACT */
+.contact-box{
+    background:white;
+    padding:40px;
+    border-radius:24px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    max-width:800px;
+    margin:auto;
+}
+
+.contact-box input,
+.contact-box textarea{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+.contact-box button{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#1f3c88;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ADMIN MODAL */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+    padding:20px;
+}
+
+.modal-content{
+    width:100%;
+    max-width:850px;
+    background:white;
+    border-radius:24px;
+    padding:35px;
+    max-height:95vh;
+    overflow-y:auto;
+}
+
+.modal-content h2{
+    color:#1f3c88;
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:16px;
+}
+
+.form-grid input,
+.modal-content textarea{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+
+.upload-btn{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#1f3c88,#4a69bd);
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.close-btn{
+    margin-top:10px;
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:14px;
+    background:#eee;
+    cursor:pointer;
+    font-weight:600;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    padding:40px;
+    text-align:center;
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:42px;
+}
+
+.nav-links{
+    gap:15px;
+    font-size:14px;
+}
+
+.section-title h2{
+    font-size:32px;
+}
+
+}
+</style>
+</head> 
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">✝ ChrisMatrimony</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <a href="admin.html" style="text-decoration:none;">
+        <button class="admin-btn">Admin Login</button>
+    </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find Your Blessed Life Partner</h1>
+
+        <p>
+            Premium Christian matrimony platform with verified profiles,
+            trusted connections and beautiful matchmaking experience.
+        </p>
+
+        <div class="hero-btns">
+            <button class="hero-btn primary-btn" onclick="scrollProfiles()">Explore Profiles</button>
+            <button class="hero-btn secondary-btn">Success Stories</button>
+        </div>
+    </div>
+</section>
+
+<!-- PROFILES -->
+<section class="section" id="profiles">
+
+    <div class="section-title">
+        <h2>Featured Profiles</h2>
+        <p>Connect with genuine Christian brides and grooms</p>
+    </div>
+
+    <div style="display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;">
+
+        <select id="genderFilter" style="padding:14px;border-radius:12px;border:1px solid #ddd;min-width:180px;">
+            <option value="all">All Profiles</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <input type="number" id="ageFilter" placeholder="Maximum Age"
+        style="padding:14px;border-radius:12px;border:1px solid #ddd;min-width:180px;">
+
+        <input type="text" id="locationFilter" placeholder="Search Location"
+        style="padding:14px;border-radius:12px;border:1px solid #ddd;min-width:220px;">
+
+        <button onclick="applyFilters()"
+        style="padding:14px 25px;border:none;border-radius:12px;background:#1f3c88;color:white;font-weight:600;cursor:pointer;">
+        Apply Filters
+        </button>
+
+    </div>
+
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:35px;">
+
+        <button onclick="showCategory('Male')"
+        style="padding:12px 24px;border:none;border-radius:12px;background:#4a69bd;color:white;font-weight:600;cursor:pointer;">
+        Male Profiles
+        </button>
+
+        <button onclick="showCategory('Female')"
+        style="padding:12px 24px;border:none;border-radius:12px;background:#e84393;color:white;font-weight:600;cursor:pointer;">
+        Female Profiles
+        </button>
+
+        <button onclick="showCategory('all')"
+        style="padding:12px 24px;border:none;border-radius:12px;background:#222;color:white;font-weight:600;cursor:pointer;">
+        All Profiles
+        </button>
+
+    </div>
+
+    <div class="profile-grid" id="profileContainer"></div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="section-title">
+        <h2>About Us</h2>
+        <p>Trusted Christian matrimony service</p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+            <h3>Verified Profiles</h3>
+            <p>
+                Every profile is manually reviewed to ensure genuine and secure matchmaking experience.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Privacy & Security</h3>
+            <p>
+                Your profile details are securely managed with Firebase backend integration.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Direct WhatsApp Connection</h3>
+            <p>
+                Interested users can instantly connect through WhatsApp for quick communication.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We are here to help you</p>
+    </div>
+
+    <div class="contact-box">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button>Send Message</button>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>✝ ChrisMatrimony</h3>
+    <p style="margin-top:10px;">
+        © 2026 Premium Christian Matrimony Website
+    </p>
+</footer>
+
+<!-- ADMIN MODAL -->
+<div class="modal" id="adminModal">
+
+    <div class="modal-content">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="form-grid">
+            <input type="text" id="name" placeholder="Full Name">
+            <input type="number" id="age" placeholder="Age">
+            <input type="text" id="location" placeholder="Location">
+            <select id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <input type="text" id="profession" placeholder="Profession">
+            <input type="text" id="church" placeholder="Church Name">
+            <input type="text" id="whatsapp" placeholder="WhatsApp Number">
+            <input type="text" id="image" placeholder="Image URL">
+        </div>
+
+        <textarea id="aboutText" rows="5" placeholder="About Profile" style="margin-top:15px"></textarea>
+
+        <button class="upload-btn" onclick="uploadProfile()">
+            Upload Profile
+        </button>
+
+        <button class="close-btn" onclick="closeAdmin()">
+            Close Dashboard
+        </button>
+
+    </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs,
+deleteDoc,
+doc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDidX4NrVemLBNSsMS27g1ymqdwv-EPgjI",
+  authDomain: "chrisma-fef4c.firebaseapp.com",
+  projectId: "chrisma-fef4c",
+  storageBucket: "chrisma-fef4c.firebasestorage.app",
+  messagingSenderId: "292010931364",
+  appId: "1:292010931364:web:f13801b5cf7c2b8086e231",
+  measurementId: "G-229L8G87T3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.openAdmin = function(){
+    document.getElementById('adminModal').style.display='flex';
+}
+
+window.closeAdmin = function(){
+    document.getElementById('adminModal').style.display='none';
+}
+
+window.scrollProfiles = function(){
+    document.getElementById('profiles').scrollIntoView();
+}
+
+window.uploadProfile = async function(){
+
+    const data = {
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        location: document.getElementById('location').value,
+        profession: document.getElementById('profession').value,
+        church: document.getElementById('church').value,
+        gender: document.getElementById('gender').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        image: document.getElementById('image').value,
+        about: document.getElementById('aboutText').value
+    }
+
+    await addDoc(collection(db,'profiles'),data);
+
+    alert('Profile Uploaded Successfully');
+
+    loadProfiles();
+}
+
+async function loadProfiles(){
+
+    const container = document.getElementById('profileContainer');
+
+    container.innerHTML='';
+
+    const querySnapshot = await getDocs(collection(db,'profiles'));
+
+    querySnapshot.forEach((documentData)=>{
+
+        const profile = documentData.data();
+        const id = documentData.id;
+
+        container.innerHTML += `
+
+        <div class="profile-card">
+
+            <img src="${profile.image}" alt="profile">
+
+            <div class="profile-content">
+
+                <h3>${profile.name}</h3>
+
+                <p><b>Age:</b> ${profile.age}</p>
+                <p><b>Location:</b> ${profile.location}</p>
+                <p><b>Profession:</b> ${profile.profession}</p>
+                <p><b>Gender:</b> ${profile.gender}</p>
+                <p><b>Church:</b> ${profile.church}</p>
+                <p>${profile.about}</p>
+
+                <div class="profile-buttons">
+
+                    <button class="interest-btn"
+                    onclick="sendInterest('${profile.name}','${profile.whatsapp}')">
+                    ❤️ Interested
+                    </button>
+
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+window.sendInterest = function(name,number){
+
+    const text = encodeURIComponent(
+`Hello,
+I am interested in ${name}'s profile.
+Please share more details.`
+    );
+
+    window.open(`https://wa.me/${number}?text=${text}`,'_blank');
+}
+
+window.showCategory = function(category){
+
+    const cards = document.querySelectorAll('.profile-card');
+
+    cards.forEach(card=>{
+
+        const gender = card.getAttribute('data-gender');
+
+        if(category === 'all'){
+            card.style.display='block';
+        }else{
+            card.style.display = gender === category ? 'block' : 'none';
+        }
+    });
+}
+
+window.applyFilters = function(){
+
+    const gender = document.getElementById('genderFilter').value;
+    const age = document.getElementById('ageFilter').value;
+    const location = document.getElementById('locationFilter').value.toLowerCase();
+
+    const cards = document.querySelectorAll('.profile-card');
+
+    cards.forEach(card=>{
+
+        const profileGender = card.getAttribute('data-gender');
+        const profileAge = parseInt(card.getAttribute('data-age'));
+        const profileLocation = card.getAttribute('data-location').toLowerCase();
+
+        let visible = true;
+
+        if(gender !== 'all' && profileGender !== gender){
+            visible = false;
+        }
+
+        if(age && profileAge > parseInt(age)){
+            visible = false;
+        }
+
+        if(location && !profileLocation.includes(location)){
+            visible = false;
+        }
+
+        card.style.display = visible ? 'block' : 'none';
+    });
+}
+
+loadProfiles();
+
+</script>
+
+</body>
+</html>
